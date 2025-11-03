@@ -1,0 +1,111 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@custom-variant dark (&:is(.dark *));
+
+/* === Modern Enterprise (Salesforce-style) === */
+:root{
+  /* Surfaces (airy, neutral) */
+  --background:#f7f9fb;          /* page bg */
+  --foreground:#1f2937;          /* slate-800 */
+  --card:#ffffff; 
+  --card-foreground:#111827;
+  --border:#e5e7eb;               /* subtle borders */
+  --muted:#f2f4f7;                /* table zebra */
+  --muted-foreground:#667085;
+
+  /* Brand / actions (cobalt) */
+  --primary:#1f6feb;              /* action */
+  --primary-foreground:#ffffff;
+  --accent:#3b82f6;               /* links/hover */
+  --ring:#60a5fa;                 /* focus ring (AA) */
+
+  /* Status (soft, non-shouty) */
+  --info:#e0ecff;   --info-ink:#1e40af;
+  --success:#e7f7ee;--success-ink:#166534;
+  --warning:#fff6e6;--warning-ink:#92400e;
+  --danger:#feecee; --danger-ink:#b91c1c;
+
+  /* Sidebar (navy, calm) */
+  --sidebar:#0f172a; 
+  --sidebar-foreground:#e2e8f0;
+  --sidebar-hover:#1e293b;
+  --sidebar-active:#334155;
+
+  --radius:12px;
+}
+
+.dark{
+  --background:#0f172a;
+  --foreground:#e5e7eb;
+  --card:#111827;
+  --card-foreground:#f8fafc;
+  --border:#243041;
+  --muted:#0b1220;
+  --muted-foreground:#94a3b8;
+
+  --primary:#3b82f6; --primary-foreground:#ffffff;
+  --accent:#60a5fa;  --ring:#60a5fa;
+
+  --info:#0b1b3a;    --info-ink:#93c5fd;
+  --success:#0b2a1a; --success-ink:#86efac;
+  --warning:#2b1f07; --warning-ink:#fde68a;
+  --danger:#2a0e11;  --danger-ink:#fecaca;
+
+  --sidebar:#020617; 
+  --sidebar-foreground:#cbd5e1;
+  --sidebar-hover:#1e293b;
+  --sidebar-active:#334155;
+}
+
+/* Tailwind map */
+@theme inline{
+  --font-sans: var(--font-inter);
+  --color-background:var(--background);
+  --color-foreground:var(--foreground);
+  --color-card:var(--card);
+  --color-card-foreground:var(--card-foreground);
+  --color-border:var(--border);
+  --color-muted:var(--muted);
+  --color-muted-foreground:var(--muted-foreground);
+  --color-primary:var(--primary);
+  --color-primary-foreground:var(--primary-foreground);
+  --color-accent:var(--accent);
+  --color-ring:var(--ring);
+  --color-sidebar:var(--sidebar);
+  --color-sidebar-foreground:var(--sidebar-foreground);
+  --color-sidebar-hover:var(--sidebar-hover);
+  --color-sidebar-active:var(--sidebar-active);
+  --radius-lg: var(--radius);
+}
+
+@layer base{
+  *{ @apply border-border; }
+  body{ @apply bg-background text-foreground font-sans; font-size:.95rem; }
+}
+
+@layer components{
+  .sidebar{ @apply bg-[--color-sidebar] text-[--color-sidebar-foreground] w-64; }
+  .nav-item{ @apply flex items-center gap-2 px-4 py-2 rounded-md hover:bg-[--color-sidebar-hover]; }
+  .nav-item.active{ @apply bg-[--color-sidebar-active] text-white; }
+
+  .card{ @apply bg-card text-card-foreground border border-[--color-border] rounded-[--radius-lg] p-5 shadow-sm; }
+
+  .btn-primary{ @apply inline-flex items-center gap-2 px-4 py-2 rounded-md font-medium
+                 bg-[--color-primary] text-[--color-primary-foreground] hover:opacity-95 focus-visible:ring-2 ring-[--color-ring]; }
+
+  .input{ @apply w-full rounded-md border border-[--color-border] bg-white px-3 py-2
+                 focus:outline-none focus-visible:ring-2 ring-[--color-ring]; }
+
+  .table-zebra tr:nth-child(even){ background:var(--muted); }
+
+  .badge{ @apply px-2 py-0.5 rounded-full text-xs font-medium; }
+  .badge-info{ background:var(--info); color:var(--info-ink); }
+  .badge-success{ background:var(--success); color:var(--success-ink); }
+  .badge-warning{ background:var(--warning); color:var(--warning-ink); }
+  .badge-danger{ background:var(--danger); color:var(--danger-ink); }
+}
+
+/* Accessible focus everywhere */
+:where(button,a,input,select,textarea,[role="button"]):focus-visible{
+  outline:2px solid var(--ring); outline-offset:2px;
+}
